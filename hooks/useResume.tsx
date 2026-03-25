@@ -368,4 +368,4 @@ function useResumeActions() {
   }
 }
 
-export { ResumeProvider, useResume, useResumeActions }
+export { resumeReducer, ResumeProvider, useResume, useResumeActions }

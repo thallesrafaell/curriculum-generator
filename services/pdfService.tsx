@@ -231,4 +231,4 @@ function ResumePDF({ data }: { data: ResumeData }) {
   )
 }
 
-export { ResumePDF }
+export { ResumePDF, formatContactValue, getContactHref }
