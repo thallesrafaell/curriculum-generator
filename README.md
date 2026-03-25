@@ -121,17 +121,33 @@ npm test
 | `useEditableField` | 6 | Hook de edicao + validacao |
 | `pdfService` | 13 | Formatacao de contatos + links |
 
-## PDF e ATS
+## PDF otimizado para ATS
 
-O PDF gerado segue as melhores praticas para compatibilidade com Applicant Tracking Systems:
+### O problema
 
-- Texto real e selecionavel (nao imagem)
-- Layout single-column sem tabelas
-- Fonte Helvetica (maxima compatibilidade)
-- Hierarquia de headings clara
-- Bullet points com caractere simples
-- Links clicaveis em azul (email, GitHub, LinkedIn, projetos)
-- Margens adequadas (10mm+)
+A maioria dos geradores de curriculo usa bibliotecas como `html2pdf.js` ou `html2canvas` para converter HTML em PDF. Essas ferramentas **renderizam a pagina como imagem** e colam essa imagem dentro do PDF. O resultado visual e bonito, mas o texto nao e selecionavel — e um screenshot.
+
+Isso e um problema critico porque **Applicant Tracking Systems (ATS)** — os softwares que empresas usam para filtrar curriculos automaticamente — precisam **ler o texto** do PDF para extrair nome, email, experiencias e palavras-chave. Quando o PDF e uma imagem, o ATS nao consegue parsear nada e o curriculo e descartado antes de um humano sequer ve-lo.
+
+### A solucao
+
+Este projeto usa [`@react-pdf/renderer`](https://react-pdf.org) que gera PDFs com **texto real embarcado**. Em vez de tirar screenshot do HTML, ele cria o documento PDF diretamente usando primitivas tipograficas (`Document`, `Page`, `View`, `Text`, `Link`). O texto resultante e 100% selecionavel, pesquisavel e parseavel por qualquer ATS.
+
+O componente `ResumePDF` em `services/pdfService.tsx` espelha a estrutura visual do curriculo na tela, mas usando a API do react-pdf. Recebe o `ResumeData` como props e renderiza o PDF com a mesma hierarquia de informacoes.
+
+### Praticas aplicadas
+
+| Pratica | Motivo |
+|---|---|
+| Texto real (nao imagem) | ATS precisa extrair texto para parsear |
+| Layout single-column | Tabelas e multi-colunas confundem parsers de ATS |
+| Fonte Helvetica | Fonte padrao do PDF, maxima compatibilidade entre leitores |
+| Hierarquia de headings | ATS identifica secoes (experiencia, formacao) pela estrutura |
+| Bullet points simples (`•`) | Caracteres especiais podem quebrar o parsing |
+| Sem icones ou imagens | ATS ignora elementos visuais, so le texto |
+| Links clicaveis em azul | Recrutadores humanos conseguem clicar; ATS extrai URLs |
+| Margens de 10mm+ | Evita corte de texto em impressoras e leitores |
+| Espaçamento 1.5 line-height | Melhora legibilidade tanto para humanos quanto para OCR |
 
 ## Deploy
 
