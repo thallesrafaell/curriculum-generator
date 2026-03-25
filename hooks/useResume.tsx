@@ -4,7 +4,8 @@ import { createContext, useContext, useReducer, useEffect, useRef, useCallback }
 import type { ReactNode } from 'react'
 import type { ResumeData, ResumeAction } from '@/types/resume'
 import { DEFAULT_RESUME } from '@/data/defaultResume'
-import { saveResume, loadResume } from '@/services/resumeService'
+import { getRandomSampleResume } from '@/data/sampleResumes'
+import { saveResume, loadResume, hasStoredResume, clearResume } from '@/services/resumeService'
 
 function resumeReducer(state: ResumeData, action: ResumeAction): ResumeData {
   switch (action.type) {
@@ -190,12 +191,18 @@ const ResumeContext = createContext<ResumeContextValue | null>(null)
 function ResumeProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(resumeReducer, DEFAULT_RESUME)
   const isInitialized = useRef(false)
+  const isSampleData = useRef(false)
+  const userHasEdited = useRef(false)
   const debounceTimer = useRef<ReturnType<typeof setTimeout>>(null)
 
   useEffect(() => {
     const stored = loadResume()
     if (stored) {
       dispatch({ type: 'LOAD_RESUME', payload: stored })
+    } else {
+      const sample = getRandomSampleResume()
+      dispatch({ type: 'LOAD_RESUME', payload: sample })
+      isSampleData.current = true
     }
     isInitialized.current = true
   }, [])
@@ -203,12 +210,22 @@ function ResumeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!isInitialized.current) return
 
+    if (isSampleData.current) {
+      isSampleData.current = false
+      userHasEdited.current = false
+      return
+    }
+
+    userHasEdited.current = true
+
     if (debounceTimer.current) {
       clearTimeout(debounceTimer.current)
     }
 
     debounceTimer.current = setTimeout(() => {
-      saveResume(state)
+      if (userHasEdited.current) {
+        saveResume(state)
+      }
     }, 1000)
 
     return () => {
@@ -321,6 +338,7 @@ function useResumeActions() {
   }, [dispatch])
 
   const resetResume = useCallback(() => {
+    clearResume()
     dispatch({ type: 'RESET_RESUME' })
   }, [dispatch])
 
