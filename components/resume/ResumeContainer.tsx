@@ -6,11 +6,16 @@ import { ResumeExperience } from '@/components/resume/ResumeExperience'
 import { ResumeEducation } from '@/components/resume/ResumeEducation'
 import { ResumeSkills } from '@/components/resume/ResumeSkills'
 import { ResumeProjects } from '@/components/resume/ResumeProjects'
+import { OnboardingModal } from '@/components/ui/OnboardingModal'
 import { ResumeProvider } from '@/hooks/useResume'
+import { useOnboarding } from '@/hooks/useOnboarding'
 
-function ResumeContainer() {
+function ResumeContent() {
+  const { showOnboarding, dismissOnboarding } = useOnboarding()
+
   return (
-    <ResumeProvider>
+    <>
+      {showOnboarding && <OnboardingModal onDismiss={dismissOnboarding} />}
       <main className="resume-bg">
         <div className="resume-page">
           <ResumeHeader />
@@ -23,6 +28,14 @@ function ResumeContainer() {
           </div>
         </div>
       </main>
+    </>
+  )
+}
+
+function ResumeContainer() {
+  return (
+    <ResumeProvider>
+      <ResumeContent />
     </ResumeProvider>
   )
 }

@@ -657,6 +657,105 @@ textarea.editable-field {
   color: #8b949e;
 }
 
+/* ===== Onboarding Modal ===== */
+
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+  animation: onboarding-fade-in 0.2s ease-out;
+}
+
+@keyframes onboarding-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.onboarding-modal {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  animation: onboarding-slide-up 0.25s ease-out;
+}
+
+@keyframes onboarding-slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.onboarding-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #24292f;
+  margin: 0 0 20px;
+}
+
+.onboarding-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.onboarding-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.onboarding-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: rgba(9, 105, 218, 0.08);
+  color: #0969da;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.onboarding-step strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #24292f;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.onboarding-step p {
+  font-size: 13px;
+  color: #57606a;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.onboarding-btn {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: #0969da;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.onboarding-btn:hover {
+  background-color: #0860c4;
+}
+
 /* ===== Dark Mode ===== */
 
 .dark .resume-page,
@@ -800,6 +899,36 @@ textarea.editable-field {
 .dark .editable-add-section-btn:hover {
   background-color: rgba(88, 166, 255, 0.04);
   border-color: #58a6ff;
+}
+
+.dark .onboarding-modal {
+  background-color: #161b22;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.dark .onboarding-title {
+  color: #e6edf3;
+}
+
+.dark .onboarding-icon {
+  background-color: rgba(88, 166, 255, 0.1);
+  color: #58a6ff;
+}
+
+.dark .onboarding-step strong {
+  color: #e6edf3;
+}
+
+.dark .onboarding-step p {
+  color: #8b949e;
+}
+
+.dark .onboarding-btn {
+  background-color: #238636;
+}
+
+.dark .onboarding-btn:hover {
+  background-color: #2ea043;
 }
 
 .dark .resume-theme-btn {
