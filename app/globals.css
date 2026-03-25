@@ -1,26 +1,878 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== Currículo - Layout (Mobile First) ===== */
+
+.resume-bg {
+  min-height: 100vh;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  overflow: auto;
+}
+
+.resume-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.resume-theme-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background-color: rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #6e7781;
+}
+
+.resume-theme-btn:hover {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.resume-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  color: #ffffff;
+  background-color: #0969da;
+  border: 1px solid rgba(27, 31, 36, 0.15);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.resume-action-btn:hover {
+  background-color: #0860c4;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.resume-action-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.resume-action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.resume-action-btn-secondary {
+  color: #57606a;
+  background-color: #f6f8fa;
+  border-color: #d0d7de;
+}
+
+.resume-action-btn-secondary:hover {
+  background-color: #eaeef2;
+}
+
+.resume-page {
+  width: 100%;
+  background-color: #ffffff;
+  color: #24292f;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Cabeçalho */
+.resume-header {
+  padding: 24px 16px 20px;
+  text-align: left;
+  border-bottom: 1px solid #d0d7de;
+}
+
+.resume-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.resume-name {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  color: #24292f;
+}
+
+.resume-role {
+  font-size: 14px;
+  color: #6e7781;
+  margin: -2px 0 6px;
+  font-weight: 400;
+}
+
+.resume-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.resume-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6e7781;
+}
+
+.resume-contact-item svg {
+  color: #6e7781;
+  flex-shrink: 0;
+}
+
+/* Corpo */
+.resume-body {
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Títulos de seção */
+.resume-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #24292f;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #d0d7de;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+/* Texto */
+.resume-text {
+  color: #57606a;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Entrada */
+.resume-entry {
+  margin-bottom: 14px;
+}
+
+.resume-entry:last-child {
+  margin-bottom: 0;
+}
+
+.resume-entry-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.resume-entry strong {
+  color: #24292f;
+  font-weight: 600;
+}
+
+.resume-entry-period {
+  font-size: 12px;
+  color: #6e7781;
+  font-weight: 500;
+}
+
+/* Lista */
+.resume-list {
+  margin: 6px 0 0 18px;
+  padding: 0;
+  color: #57606a;
+  list-style: disc;
+}
+
+.resume-list li {
+  margin-bottom: 3px;
+}
+
+/* Techs */
+.resume-techs {
+  font-size: 12px;
+  color: #0969da;
+  font-weight: 500;
+}
+
+/* Links */
+.resume-link {
+  color: #0969da;
+  text-decoration: none;
+}
+
+.resume-link:hover {
+  text-decoration: underline;
+}
+
+/* Projetos */
+.resume-project-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.resume-project-content > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Habilidades */
+.resume-body strong {
+  color: #24292f;
+  font-weight: 600;
+}
+
+/* ===== Campos Editáveis ===== */
+
+/* Labels estáticos (não editáveis) */
+.editable-static-label {
+  color: #57606a;
+  font-size: 14px;
+  user-select: none;
+  white-space: pre;
+}
+
+.dark .editable-static-label {
+  color: #8b949e;
+}
+
+.editable-field {
+  field-sizing: content;
+  min-width: 2ch;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  outline: none;
+  transition: all 0.15s;
+  cursor: text;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.15);
+}
+
+.editable-field::placeholder {
+  color: #8b949e;
+  font-style: italic;
+}
+
+.editable-field:hover {
+  border-color: rgba(0, 0, 0, 0.1);
+  border-bottom-color: #0969da;
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.editable-field:focus {
+  border-color: #0969da;
+  border-bottom-color: #0969da;
+  background-color: #f6f8fa;
+  padding: 2px 6px;
+}
+
+/* Campo preenchido: remove dashed border */
+.editable-field:not(:placeholder-shown) {
+  border-bottom-color: transparent;
+}
+
+.editable-field:not(:placeholder-shown):hover {
+  border-bottom-color: #0969da;
+}
+
+.editable-field-error {
+  border-color: #cf222e !important;
+}
+
+.editable-field-error:focus {
+  border-color: #cf222e !important;
+}
+
+.editable-error {
+  display: block;
+  font-size: 11px;
+  color: #cf222e;
+  margin-top: 2px;
+}
+
+.editable-name {
+  font-size: 22px;
+  font-weight: 600;
+  color: #24292f;
+  min-width: 10ch;
+}
+
+.editable-role {
+  font-size: 14px;
+  color: #6e7781;
+  font-weight: 400;
+}
+
+.editable-about {
+  color: #57606a;
+  font-size: 14px;
+  resize: vertical;
+  min-height: 60px;
+  width: 100%;
+  field-sizing: normal;
+}
+
+.editable-strong {
+  font-weight: 600;
+  color: #24292f;
+}
+
+.editable-inline {
+  display: inline;
+  width: auto;
+  vertical-align: baseline;
+}
+
+.editable-period {
+  font-size: 12px;
+  color: #6e7781;
+  font-weight: 500;
+}
+
+.editable-text {
+  color: #57606a;
+  font-size: 14px;
+}
+
+textarea.editable-field {
+  width: 100%;
+  field-sizing: normal;
+}
+
+.editable-techs {
+  font-size: 12px;
+  color: #0969da;
+  font-weight: 500;
+}
+
+.editable-link {
+  font-size: 12px;
+  color: #0969da;
+}
+
+.editable-contact {
+  flex: none;
+}
+
+.editable-inline-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0;
+  line-height: 1.7;
+}
+
+.editable-separator {
+  color: #57606a;
+  white-space: pre;
+}
+
+.editable-skill-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  margin-bottom: 2px;
+}
+
+.editable-skill-category {
+  width: auto;
+}
+
+.editable-skill-items {
+  flex: 1;
+  color: #57606a;
+}
+
+.editable-list-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: disc;
+}
+
+.editable-list-input {
+  flex: 1;
+  width: 100%;
+  field-sizing: normal;
+}
+
+.editable-remove-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid transparent;
+  background: none;
+  color: #cf222e;
+  cursor: pointer;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.editable-remove-btn:hover {
+  background-color: rgba(207, 34, 46, 0.1);
+  border-color: rgba(207, 34, 46, 0.3);
+}
+
+.editable-list-item:hover .editable-remove-btn,
+.editable-skill-row:hover .editable-remove-btn {
+  display: flex;
+}
+
+.editable-entry-group {
+  position: relative;
+}
+
+.editable-remove-section-btn {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-family: inherit;
+  color: #cf222e;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.editable-remove-section-btn:hover {
+  background-color: rgba(207, 34, 46, 0.08);
+  border-color: rgba(207, 34, 46, 0.2);
+}
+
+.editable-entry-group:hover .editable-remove-section-btn {
+  display: flex;
+}
+
+.editable-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-family: inherit;
+  color: #0969da;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  margin-top: 4px;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+
+.editable-add-btn:hover {
+  background-color: rgba(9, 105, 218, 0.08);
+  text-decoration: underline;
+}
+
+.editable-add-section-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  color: #0969da;
+  background-color: transparent;
+  border: 1px dashed #d0d7de;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.editable-add-section-btn:hover {
+  background-color: rgba(9, 105, 218, 0.04);
+  border-color: #0969da;
+}
+
+.editable-project-links {
+  margin-top: 4px;
+  gap: 8px;
+}
+
+/* Período com máscara */
+.editable-period-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.editable-period-input {
+  width: 72px;
+  field-sizing: normal;
+  text-align: center;
+  font-size: 12px;
+  color: #6e7781;
+  font-weight: 500;
+}
+
+.editable-period-present {
+  font-size: 12px;
+  color: #6e7781;
+  font-weight: 500;
+}
+
+.editable-period-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  font-size: 11px;
+  color: #6e7781;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.editable-period-checkbox input[type="checkbox"] {
+  cursor: pointer;
+  accent-color: #0969da;
+}
+
+/* Contatos - remover e adicionar */
+.editable-remove-contact {
+  display: none !important;
+  margin-left: 2px;
+}
+
+.resume-contact-item:hover .editable-remove-contact {
+  display: flex !important;
+}
+
+.editable-add-contact-wrapper {
+  margin-top: 4px;
+}
+
+.editable-add-contact-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.editable-add-contact-option {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  color: #0969da;
+  background-color: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.editable-add-contact-option:hover {
+  background-color: #eaeef2;
+}
+
+.editable-add-contact-cancel {
+  color: #57606a;
+}
+
+.editable-contact-prefix {
+  font-size: 13px;
+  color: #6e7781;
+  white-space: nowrap;
+}
+
+.dark .editable-add-contact-option {
+  color: #58a6ff;
+  background-color: #161b22;
+  border-color: #30363d;
+}
+
+.dark .editable-add-contact-option:hover {
+  background-color: #21262d;
+}
+
+.dark .editable-add-contact-cancel {
+  color: #8b949e;
+}
+
+.dark .editable-contact-prefix {
+  color: #8b949e;
+}
+
+/* ===== Dark Mode ===== */
+
+.dark .resume-page,
+.dark .resume-bg {
+  background-color: #0d1117;
+  color: #e6edf3;
+}
+
+.dark .resume-header {
+  border-bottom-color: #30363d;
+}
+
+.dark .resume-name,
+.dark .editable-name {
+  color: #e6edf3;
+}
+
+.dark .resume-role,
+.dark .editable-role {
+  color: #8b949e;
+}
+
+.dark .resume-contact-item {
+  color: #8b949e;
+}
+
+.dark .resume-contact-item svg {
+  color: #8b949e;
+}
+
+.dark .resume-section-title {
+  color: #e6edf3;
+  border-bottom-color: #30363d;
+}
+
+.dark .resume-text,
+.dark .editable-text,
+.dark .editable-about,
+.dark .editable-skill-items {
+  color: #8b949e;
+}
+
+.dark .resume-entry strong,
+.dark .resume-body strong,
+.dark .editable-strong {
+  color: #e6edf3;
+}
+
+.dark .resume-entry-period,
+.dark .editable-period,
+.dark .editable-period-input,
+.dark .editable-period-present,
+.dark .editable-period-checkbox {
+  color: #8b949e;
+}
+
+.dark .editable-period-checkbox input[type="checkbox"] {
+  accent-color: #58a6ff;
+}
+
+.dark .resume-list {
+  color: #8b949e;
+}
+
+.dark .resume-techs,
+.dark .editable-techs {
+  color: #58a6ff;
+}
+
+.dark .resume-link {
+  color: #58a6ff;
+}
+
+.dark .editable-field {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .editable-field::placeholder {
+  color: #484f58;
+}
+
+.dark .editable-field:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  border-bottom-color: #58a6ff;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.dark .editable-field:focus {
+  border-color: #58a6ff;
+  border-bottom-color: #58a6ff;
+  background-color: #161b22;
+}
+
+.dark .editable-field:not(:placeholder-shown) {
+  border-bottom-color: transparent;
+}
+
+.dark .editable-field:not(:placeholder-shown):hover {
+  border-bottom-color: #58a6ff;
+}
+
+.dark .editable-field-error {
+  border-color: #f85149 !important;
+}
+
+.dark .editable-error {
+  color: #f85149;
+}
+
+.dark .editable-separator {
+  color: #8b949e;
+}
+
+.dark .editable-remove-btn {
+  color: #f85149;
+}
+
+.dark .editable-remove-btn:hover {
+  background-color: rgba(248, 81, 73, 0.1);
+}
+
+.dark .editable-remove-section-btn {
+  color: #f85149;
+}
+
+.dark .editable-remove-section-btn:hover {
+  background-color: rgba(248, 81, 73, 0.08);
+  border-color: rgba(248, 81, 73, 0.2);
+}
+
+.dark .editable-add-btn,
+.dark .editable-link {
+  color: #58a6ff;
+}
+
+.dark .editable-add-section-btn {
+  color: #58a6ff;
+  border-color: #30363d;
+}
+
+.dark .editable-add-section-btn:hover {
+  background-color: rgba(88, 166, 255, 0.04);
+  border-color: #58a6ff;
+}
+
+.dark .resume-theme-btn {
+  border-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #8b949e;
+}
+
+.dark .resume-theme-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.dark .resume-action-btn {
+  background-color: #238636;
+  border-color: rgba(240, 246, 252, 0.1);
+}
+
+.dark .resume-action-btn:hover {
+  background-color: #2ea043;
+}
+
+.dark .resume-action-btn-secondary {
+  color: #8b949e;
+  background-color: #21262d;
+  border-color: #30363d;
+}
+
+.dark .resume-action-btn-secondary:hover {
+  background-color: #30363d;
+}
+
+/* ===== Tablet+ (>=640px) ===== */
+@media (min-width: 640px) {
+  .resume-entry-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
   }
+
+  .resume-body {
+    padding: 24px 32px;
+    gap: 28px;
+  }
+
+  .resume-header {
+    padding: 32px 32px 24px;
+  }
+
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ===== Desktop (>=768px) ===== */
+@media (min-width: 768px) {
+  .resume-page {
+    max-width: 768px;
+  }
+
+  .resume-name,
+  .editable-name {
+    font-size: 26px;
+  }
+
+  .resume-header {
+    padding: 40px 40px 28px;
+  }
+
+  .resume-body {
+    padding: 32px 40px;
+    gap: 32px;
+  }
+
+  .resume-section-title {
+    font-size: 13px;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
 }
