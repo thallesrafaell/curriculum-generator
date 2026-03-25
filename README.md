@@ -1,36 +1,162 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Curriculum Generator
 
-## Getting Started
+Gerador de curriculo interativo e open source. O curriculo e o proprio formulario — clique em qualquer campo, edite diretamente e gere um PDF otimizado para ATS.
 
-First, run the development server:
+## Funcionalidades
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Edicao inline** — cada campo do curriculo e editavel. Clique e digite.
+- **PDF otimizado para ATS** — gera PDF com texto real e selecionavel via `@react-pdf/renderer`, compativel com sistemas de recrutamento automatizados.
+- **Salva automaticamente** — progresso persistido no navegador via localStorage.
+- **Dark mode** — alterna entre modo claro e escuro.
+- **Validacao em tempo real** — campos validados com Zod no blur (nome, email, telefone, URLs).
+- **Mascaras de input** — telefone `(XX) XXXXX-XXXX` e datas `MM/AAAA` formatados automaticamente.
+- **Contatos dinamicos** — adicione ou remova campos como GitHub, LinkedIn, website.
+- **Curriculos de exemplo** — na primeira visita, carrega um curriculo aleatorio para demonstracao.
+- **SEO completo** — metadata, Open Graph, Twitter Card e JSON-LD.
+- **Responsivo** — mobile-first com breakpoints em 640px e 768px.
+
+## Tech Stack
+
+| Tecnologia | Versao | Funcao |
+|---|---|---|
+| [Next.js](https://nextjs.org) | 16 | Framework (App Router, SSR) |
+| [React](https://react.dev) | 19 | UI (Server/Client Components) |
+| [TypeScript](https://typescriptlang.org) | 5 | Tipagem (strict mode) |
+| [Tailwind CSS](https://tailwindcss.com) | 4 | Estilizacao |
+| [@react-pdf/renderer](https://react-pdf.org) | 4 | Geracao de PDF (ATS) |
+| [Zod](https://zod.dev) | 4 | Validacao de schemas |
+| [Vitest](https://vitest.dev) | 4 | Testes |
+| [Vercel](https://vercel.com) | - | Deploy |
+
+## Arquitetura
+
+```
+Componentes (RENDER ONLY) -> Hooks (ponte) -> Services (logica) -> Types (contratos)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **`components/`** — renderizacao pura, zero logica de negocio
+- **`hooks/`** — ponte entre services e componentes, gerenciam estado React
+- **`services/`** — toda logica de negocio (CRUD, validacao, PDF)
+- **`types/`** — contratos TypeScript compartilhados
+- **`data/`** — dados estaticos e templates
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/
+├── layout.tsx             # Layout raiz + SEO + JSON-LD
+├── page.tsx               # Pagina principal
+└── globals.css            # Estilos do curriculo + dark mode
+components/
+├── ui/                    # Genericos (OnboardingModal)
+├── resume/                # Secoes do curriculo
+│   ├── ResumeHeader.tsx
+│   ├── ResumeAbout.tsx
+│   ├── ResumeExperience.tsx
+│   ├── ResumeEducation.tsx
+│   ├── ResumeSkills.tsx
+│   ├── ResumeProjects.tsx
+│   ├── ResumeActions.tsx
+│   └── ResumeContainer.tsx
+└── editable/              # Componentes de edicao inline
+    ├── EditableText.tsx
+    ├── EditableList.tsx
+    ├── EditablePeriod.tsx
+    └── EditableSection.tsx
+hooks/
+├── useResume.tsx           # Estado global (useReducer + Context)
+├── useEditableField.ts     # Logica de edicao + validacao
+├── useDownloadPdf.ts       # Geracao de PDF
+├── useTheme.ts             # Dark mode
+└── useOnboarding.ts        # Tutorial primeira visita
+services/
+├── resumeService.ts        # CRUD localStorage
+├── validationService.ts    # Schemas Zod + mascaras
+└── pdfService.tsx          # Componente PDF (@react-pdf)
+types/
+└── resume.ts               # Interfaces e actions
+data/
+├── defaultResume.ts        # Template vazio
+└── sampleResumes.ts        # 8 curriculos de exemplo
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Rodando localmente
 
-## Learn More
+```bash
+# Clonar o repositorio
+git clone https://github.com/thallesrafaell/curriculum-generator.git
+cd curriculum-generator
 
-To learn more about Next.js, take a look at the following resources:
+# Instalar dependencias
+npm install
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Rodar em desenvolvimento
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Acesse [http://localhost:3000](http://localhost:3000).
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Comando | Descricao |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de producao |
+| `npm run start` | Servidor de producao |
+| `npm run lint` | Linting com ESLint |
+| `npm test` | Rodar testes (Vitest) |
+| `npm run test:watch` | Testes em modo watch |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Testes
+
+75 testes cobrindo services, hooks e logica de negocio:
+
+```bash
+npm test
+```
+
+| Modulo | Testes | Cobre |
+|---|---|---|
+| `validationService` | 22 | Schemas Zod + mascaras |
+| `resumeService` | 7 | CRUD localStorage |
+| `resumeReducer` | 25 | Todas as actions do estado |
+| `useEditableField` | 6 | Hook de edicao + validacao |
+| `pdfService` | 13 | Formatacao de contatos + links |
+
+## PDF e ATS
+
+O PDF gerado segue as melhores praticas para compatibilidade com Applicant Tracking Systems:
+
+- Texto real e selecionavel (nao imagem)
+- Layout single-column sem tabelas
+- Fonte Helvetica (maxima compatibilidade)
+- Hierarquia de headings clara
+- Bullet points com caractere simples
+- Links clicaveis em azul (email, GitHub, LinkedIn, projetos)
+- Margens adequadas (10mm+)
+
+## Deploy
+
+O projeto esta configurado para deploy na [Vercel](https://vercel.com). Basta conectar o repositorio no GitHub:
+
+1. Acesse [vercel.com/new](https://vercel.com/new)
+2. Importe o repositorio `curriculum-generator`
+3. Deploy automatico a cada push na branch `main`
+
+## Contribuindo
+
+Contribuicoes sao bem-vindas! Para contribuir:
+
+1. Fork o repositorio
+2. Crie uma branch: `git checkout -b feat/minha-feature`
+3. Faca commits semanticos em portugues
+4. Abra um Pull Request
+
+### Convencoes
+
+- **Commits**: semanticos em portugues (`feat:`, `fix:`, `test:`, `chore:`, `style:`, `docs:`)
+- **Testes**: padrao Triple A (`// Cenario`, `// Acao`, `// Validacao`)
+- **Componentes**: apenas renderizacao, logica em services/hooks
+- **TypeScript**: strict mode, zero `any`
+
+## Licenca
+
+[MIT](LICENSE)
